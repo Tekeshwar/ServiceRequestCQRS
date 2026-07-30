@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using ServiceRequestCQRS.Enums;
 using ServiceRequestCQRS.Repositories;
 
 namespace ServiceRequestCQRS.Commands.CancelServiceRequest
@@ -25,7 +26,7 @@ namespace ServiceRequestCQRS.Commands.CancelServiceRequest
                 throw new Exception(
                     "Only open requests can be cancelled.");
 
-            serviceRequest.Status = "Cancelled";
+            serviceRequest.Status = ServiceRequestStatus.Cancelled.ToString(); ;
             serviceRequest.CancelReason = request.Reason;
 
             await _repository.UpdateAsync(serviceRequest);

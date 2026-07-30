@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using ServiceRequestCQRS.Enums;
 using ServiceRequestCQRS.Repositories;
 
 namespace ServiceRequestCQRS.Commands.AssignTechnician
@@ -22,8 +23,8 @@ namespace ServiceRequestCQRS.Commands.AssignTechnician
                 return false;
 
             serviceRequest.TechnicianName = request.TechnicianName;
-            serviceRequest.AssignedDate = DateTime.UtcNow;
-            serviceRequest.Status = "Assigned";
+            serviceRequest.AssignedDate = DateTime.UtcNow;           
+            serviceRequest.Status = ServiceRequestStatus.Assigned.ToString();
 
             await _repository.UpdateAsync(serviceRequest);
 

@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using ServiceRequestCQRS.Enums;
 using ServiceRequestCQRS.Repositories;
 
 namespace ServiceRequestCQRS.Commands.CloseServiceRequest
@@ -23,7 +24,7 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
                 throw new Exception(
                     "Only assigned requests can be closed.");
 
-            serviceRequest.Status = "Closed";
+            serviceRequest.Status = ServiceRequestStatus.Closed.ToString(); ;
             serviceRequest.ClosedDate = DateTime.UtcNow;
 
             await _repository.UpdateAsync(serviceRequest);
