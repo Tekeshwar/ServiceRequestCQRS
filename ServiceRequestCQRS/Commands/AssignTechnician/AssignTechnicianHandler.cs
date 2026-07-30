@@ -1,32 +1,53 @@
 ﻿using MediatR;
 using ServiceRequestCQRS.Enums;
+using ServiceRequestCQRS.Extensions;
 using ServiceRequestCQRS.Repositories;
 
 namespace ServiceRequestCQRS.Commands.AssignTechnician
 {
     public class AssignTechnicianHandler : IRequestHandler<AssignTechnicianCommand, bool>
     {
-        private readonly IServiceRequestRepository _repository;
+        private readonly IServiceRequestRepository _serviceRequestRepository;
+        private readonly IServiceRequestSummaryRepository _summaryRepository;
 
-        public AssignTechnicianHandler(IServiceRequestRepository repository)
+        public AssignTechnicianHandler(
+            IServiceRequestRepository serviceRequestRepository,
+            IServiceRequestSummaryRepository summaryRepository)
         {
-            _repository = repository;
+            _serviceRequestRepository = serviceRequestRepository;
+            _summaryRepository = summaryRepository;
         }
 
         public async Task<bool> Handle(
-            AssignTechnicianCommand request,
-            CancellationToken cancellationToken)
+    AssignTechnicianCommand request,
+    CancellationToken cancellationToken)
         {
-            var serviceRequest = await _repository.GetByIdAsync(request.ServiceRequestId);
+            var serviceRequest =
+                await _serviceRequestRepository.GetByIdAsync(request.ServiceRequestId);
 
             if (serviceRequest == null)
                 return false;
 
-            serviceRequest.TechnicianName = request.TechnicianName;
-            serviceRequest.AssignedDate = DateTime.UtcNow;           
-            serviceRequest.Status = ServiceRequestStatus.Assigned.ToString();
+            if (serviceRequest.Status != ServiceRequestStatus.Open.Value())
+                throw new Exception("Only open requests can be assigned.");
 
-            await _repository.UpdateAsync(serviceRequest);
+            serviceRequest.Status = ServiceRequestStatus.Assigned.Value();
+            serviceRequest.TechnicianName = request.TechnicianName;
+            serviceRequest.AssignedDate = DateTime.UtcNow;
+
+            await _serviceRequestRepository.UpdateAsync(serviceRequest);
+
+            // Update Read Model
+            var summary =
+                await _summaryRepository.GetByServiceRequestIdAsync(serviceRequest.Id);
+
+            if (summary != null)
+            {
+                summary.Status = serviceRequest.Status;
+                summary.TechnicianName = serviceRequest.TechnicianName;
+
+                await _summaryRepository.UpdateAsync(summary);
+            }
 
             return true;
         }
