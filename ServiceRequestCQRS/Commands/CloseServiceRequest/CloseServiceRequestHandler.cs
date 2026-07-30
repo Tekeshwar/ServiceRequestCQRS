@@ -2,6 +2,7 @@
 using ServiceRequestCQRS.Enums;
 using ServiceRequestCQRS.Extensions;
 using ServiceRequestCQRS.Repositories;
+using ServiceRequestCQRS.UnitOfWork;
 
 namespace ServiceRequestCQRS.Commands.CloseServiceRequest
 {
@@ -9,10 +10,15 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
     {
         private readonly IServiceRequestRepository _serviceRequestRepository;
         private readonly IServiceRequestSummaryRepository _summaryRepository;
-        public CloseServiceRequestHandler(IServiceRequestRepository serviceRequestRepository, IServiceRequestSummaryRepository summaryRepository)
+        private readonly IUnitOfWork _unitOfWork;
+        public CloseServiceRequestHandler(
+            IServiceRequestRepository serviceRequestRepository, 
+            IServiceRequestSummaryRepository summaryRepository,
+            IUnitOfWork unitOfWork)
         {
             _serviceRequestRepository = serviceRequestRepository;
             _summaryRepository = summaryRepository;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<bool> Handle(CloseServiceRequestCommand request, CancellationToken cancellationToken)
@@ -40,6 +46,7 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
                 summary.Status = serviceRequest.Status;
 
                 await _summaryRepository.UpdateAsync(summary);
+                await _unitOfWork.SaveChangesAsync();
             }
 
             return true;

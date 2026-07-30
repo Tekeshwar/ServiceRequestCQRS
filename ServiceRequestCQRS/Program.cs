@@ -5,6 +5,7 @@ using ServiceRequestCQRS.Behaviors;
 using ServiceRequestCQRS.Data;
 using ServiceRequestCQRS.Middleware;
 using ServiceRequestCQRS.Repositories;
+using ServiceRequestCQRS.UnitOfWork;
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,7 +48,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Repository Registration
 builder.Services.AddScoped<IServiceRequestRepository, ServiceRequestRepository>();
 builder.Services.AddScoped<IServiceRequestSummaryRepository, ServiceRequestSummaryRepository>();
-
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 #endregion
 
 var app = builder.Build();

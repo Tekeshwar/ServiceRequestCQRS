@@ -13,16 +13,16 @@ namespace ServiceRequestCQRS.Repositories
             _context = context;
         }
 
-        public async Task AddAsync(ServiceRequestSummary summary)
+        public  Task AddAsync(ServiceRequestSummary summary)
         {
             _context.ServiceRequestSummaries.Add(summary);
-            await _context.SaveChangesAsync();
+            return Task.CompletedTask;
         }
 
-        public async Task UpdateAsync(ServiceRequestSummary summary)
+        public Task UpdateAsync(ServiceRequestSummary summary)
         {
             _context.ServiceRequestSummaries.Update(summary);
-            await _context.SaveChangesAsync();
+            return Task.CompletedTask;
         }
 
         public async Task<ServiceRequestSummary?> GetByServiceRequestIdAsync(int serviceRequestId)

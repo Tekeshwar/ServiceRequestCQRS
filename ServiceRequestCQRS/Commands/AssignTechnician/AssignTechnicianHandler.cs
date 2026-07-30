@@ -2,6 +2,7 @@
 using ServiceRequestCQRS.Enums;
 using ServiceRequestCQRS.Extensions;
 using ServiceRequestCQRS.Repositories;
+using ServiceRequestCQRS.UnitOfWork;
 
 namespace ServiceRequestCQRS.Commands.AssignTechnician
 {
@@ -9,18 +10,19 @@ namespace ServiceRequestCQRS.Commands.AssignTechnician
     {
         private readonly IServiceRequestRepository _serviceRequestRepository;
         private readonly IServiceRequestSummaryRepository _summaryRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
         public AssignTechnicianHandler(
             IServiceRequestRepository serviceRequestRepository,
-            IServiceRequestSummaryRepository summaryRepository)
+            IServiceRequestSummaryRepository summaryRepository,
+            IUnitOfWork unitOfWork)
         {
             _serviceRequestRepository = serviceRequestRepository;
             _summaryRepository = summaryRepository;
+            _unitOfWork = unitOfWork;
         }
 
-        public async Task<bool> Handle(
-    AssignTechnicianCommand request,
-    CancellationToken cancellationToken)
+        public async Task<bool> Handle(AssignTechnicianCommand request, CancellationToken cancellationToken)
         {
             var serviceRequest =
                 await _serviceRequestRepository.GetByIdAsync(request.ServiceRequestId);
@@ -49,6 +51,7 @@ namespace ServiceRequestCQRS.Commands.AssignTechnician
                 await _summaryRepository.UpdateAsync(summary);
             }
 
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             return true;
         }
     }

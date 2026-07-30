@@ -14,7 +14,7 @@ namespace ServiceRequestCQRS.Repositories
         public Task AddAsync(ServiceRequest request)
         {
             _context.ServiceRequests.Add(request);
-            return _context.SaveChangesAsync();
+            return Task.CompletedTask;
         }
         public async Task<ServiceRequest?> GetByIdAsync(int id)
         {
@@ -27,10 +27,10 @@ namespace ServiceRequestCQRS.Repositories
             return await _context.ServiceRequests.ToListAsync();
         }
 
-        public async Task UpdateAsync(ServiceRequest request)
+        public  Task UpdateAsync(ServiceRequest request)
         {
             _context.ServiceRequests.Update(request);
-            await _context.SaveChangesAsync();
+            return Task.CompletedTask;
         }
     }
 }

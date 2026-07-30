@@ -3,6 +3,7 @@ using ServiceRequestCQRS.Entities;
 using ServiceRequestCQRS.Enums;
 using ServiceRequestCQRS.Extensions;
 using ServiceRequestCQRS.Repositories;
+using ServiceRequestCQRS.UnitOfWork;
 
 namespace ServiceRequestCQRS.Commands.CreateServiceRequest
 {
@@ -10,10 +11,15 @@ namespace ServiceRequestCQRS.Commands.CreateServiceRequest
     {
         private readonly IServiceRequestRepository _repository;
         private readonly IServiceRequestSummaryRepository _summaryRepository;
-        public CreateServiceRequestHandler( IServiceRequestRepository repository, IServiceRequestSummaryRepository summaryRepository) 
+        private readonly IUnitOfWork _unitOfWork;
+        public CreateServiceRequestHandler( 
+            IServiceRequestRepository repository, 
+            IServiceRequestSummaryRepository summaryRepository,
+            IUnitOfWork unitOfWork) 
         { 
             _repository = repository;
             _summaryRepository = summaryRepository;
+            _unitOfWork = unitOfWork;
         }
         public async Task<int> Handle(CreateServiceRequestCommand request, CancellationToken cancellationToken)
         {
@@ -40,6 +46,8 @@ namespace ServiceRequestCQRS.Commands.CreateServiceRequest
 
             // Save Read Model
             await _summaryRepository.AddAsync(summary);
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return entity.Id;
         }
