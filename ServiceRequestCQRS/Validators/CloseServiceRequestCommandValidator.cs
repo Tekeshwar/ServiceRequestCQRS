@@ -8,7 +8,8 @@ public class CloseServiceRequestCommandValidator
 {
     public CloseServiceRequestCommandValidator()
     {
-        RuleFor(x => x.ServiceRequestId)
-            .GreaterThan(0);
+        RuleFor(x => x.ServiceRequestId).NotEmpty()
+            .WithMessage("ServiceRequestId is required.");
+
     }
 }

@@ -16,7 +16,7 @@ namespace ServiceRequestCQRS.Repositories
             _context.ServiceRequests.Add(request);
             return Task.CompletedTask;
         }
-        public async Task<ServiceRequest?> GetByIdAsync(int id)
+        public async Task<ServiceRequest?> GetByIdAsync(Guid id)
         {
             return await _context.ServiceRequests
                 .FirstOrDefaultAsync(x => x.Id == id);

@@ -6,7 +6,7 @@ namespace ServiceRequestCQRS.Repositories
     {
         Task AddAsync(ServiceRequest request);
 
-        Task<ServiceRequest?> GetByIdAsync(int id);
+        Task<ServiceRequest?> GetByIdAsync(Guid id);
 
         Task<List<ServiceRequest>> GetAllAsync();
 

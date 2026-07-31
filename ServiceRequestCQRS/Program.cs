@@ -1,9 +1,11 @@
 ﻿using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using ServiceRequestCQRS.BackgroundServices;
 using ServiceRequestCQRS.Behaviors;
 using ServiceRequestCQRS.Data;
 using ServiceRequestCQRS.Middleware;
+using ServiceRequestCQRS.Publishers;
 using ServiceRequestCQRS.Repositories;
 using ServiceRequestCQRS.UnitOfWork;
 using System;
@@ -49,6 +51,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IServiceRequestRepository, ServiceRequestRepository>();
 builder.Services.AddScoped<IServiceRequestSummaryRepository, ServiceRequestSummaryRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IOutboxRepository, OutboxRepository>();
+builder.Services.AddScoped<IEventPublisher, FakeEventPublisher>();
+builder.Services.AddHostedService<OutboxProcessor>();
 #endregion
 
 var app = builder.Build();

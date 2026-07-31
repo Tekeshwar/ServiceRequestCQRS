@@ -8,8 +8,7 @@ public class CancelServiceRequestCommandValidator
 {
     public CancelServiceRequestCommandValidator()
     {
-        RuleFor(x => x.ServiceRequestId)
-            .GreaterThan(0);
+        RuleFor(x => x.ServiceRequestId).NotEmpty().WithMessage("ServiceRequestId is required.");
 
         RuleFor(x => x.Reason)
             .NotEmpty()

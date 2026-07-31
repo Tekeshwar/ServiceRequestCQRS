@@ -9,7 +9,7 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
     public class CloseServiceRequestHandler : IRequestHandler<CloseServiceRequestCommand, bool>
     {
         private readonly IServiceRequestRepository _serviceRequestRepository;
-        private readonly IServiceRequestSummaryRepository _summaryRepository;
+        //private readonly IServiceRequestSummaryRepository _summaryRepository;
         private readonly IUnitOfWork _unitOfWork;
         public CloseServiceRequestHandler(
             IServiceRequestRepository serviceRequestRepository, 
@@ -17,7 +17,7 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
             IUnitOfWork unitOfWork)
         {
             _serviceRequestRepository = serviceRequestRepository;
-            _summaryRepository = summaryRepository;
+            //_summaryRepository = summaryRepository;
             _unitOfWork = unitOfWork;
         }
 
@@ -38,16 +38,16 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
             await _serviceRequestRepository.UpdateAsync(serviceRequest);
 
             // Update Read Model
-            var summary =
-                await _summaryRepository.GetByServiceRequestIdAsync(serviceRequest.Id);
+            //var summary =
+            //    await _summaryRepository.GetByServiceRequestIdAsync(serviceRequest.Id);
 
-            if (summary != null)
-            {
-                summary.Status = serviceRequest.Status;
+            //if (summary != null)
+            //{
+            //    summary.Status = serviceRequest.Status;
 
-                await _summaryRepository.UpdateAsync(summary);
-                await _unitOfWork.SaveChangesAsync();
-            }
+            //    await _summaryRepository.UpdateAsync(summary);
+            //    await _unitOfWork.SaveChangesAsync();
+            //}
 
             return true;
         }

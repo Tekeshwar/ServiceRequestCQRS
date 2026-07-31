@@ -4,7 +4,7 @@
     {
         public int Id { get; set; }
 
-        public int ServiceRequestId { get; set; }
+        public Guid ServiceRequestId { get; set; }
 
         public string CustomerName { get; set; } = string.Empty;
 

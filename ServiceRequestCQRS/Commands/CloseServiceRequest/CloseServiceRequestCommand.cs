@@ -4,6 +4,6 @@ namespace ServiceRequestCQRS.Commands.CloseServiceRequest
 {
     public class CloseServiceRequestCommand : IRequest<bool>
     {
-        public int ServiceRequestId { get; set; }
+        public Guid ServiceRequestId { get; set; }
     }
 }

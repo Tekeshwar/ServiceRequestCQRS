@@ -2,7 +2,7 @@
 
 namespace ServiceRequestCQRS.Commands.CreateServiceRequest
 {
-    public class CreateServiceRequestCommand:IRequest<int>
+    public class CreateServiceRequestCommand:IRequest<Guid>
     {
         public string CustomerName { get; set; } = string.Empty;
 

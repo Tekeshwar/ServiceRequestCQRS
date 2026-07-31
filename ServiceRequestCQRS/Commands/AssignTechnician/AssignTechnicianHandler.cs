@@ -9,7 +9,7 @@ namespace ServiceRequestCQRS.Commands.AssignTechnician
     public class AssignTechnicianHandler : IRequestHandler<AssignTechnicianCommand, bool>
     {
         private readonly IServiceRequestRepository _serviceRequestRepository;
-        private readonly IServiceRequestSummaryRepository _summaryRepository;
+        //private readonly IServiceRequestSummaryRepository _summaryRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public AssignTechnicianHandler(
@@ -18,7 +18,7 @@ namespace ServiceRequestCQRS.Commands.AssignTechnician
             IUnitOfWork unitOfWork)
         {
             _serviceRequestRepository = serviceRequestRepository;
-            _summaryRepository = summaryRepository;
+            //_summaryRepository = summaryRepository;
             _unitOfWork = unitOfWork;
         }
 
@@ -40,16 +40,16 @@ namespace ServiceRequestCQRS.Commands.AssignTechnician
             await _serviceRequestRepository.UpdateAsync(serviceRequest);
 
             // Update Read Model
-            var summary =
-                await _summaryRepository.GetByServiceRequestIdAsync(serviceRequest.Id);
+            //var summary =
+            //    await _summaryRepository.GetByServiceRequestIdAsync(serviceRequest.Id);
 
-            if (summary != null)
-            {
-                summary.Status = serviceRequest.Status;
-                summary.TechnicianName = serviceRequest.TechnicianName;
+            //if (summary != null)
+            //{
+            //    summary.Status = serviceRequest.Status;
+            //    summary.TechnicianName = serviceRequest.TechnicianName;
 
-                await _summaryRepository.UpdateAsync(summary);
-            }
+            //    await _summaryRepository.UpdateAsync(summary);
+            //}
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return true;

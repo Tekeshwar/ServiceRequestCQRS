@@ -10,5 +10,6 @@ namespace ServiceRequestCQRS.Data
         }
         public DbSet<ServiceRequest> ServiceRequests => Set<ServiceRequest>();
         public DbSet<ServiceRequestSummary> ServiceRequestSummaries    => Set<ServiceRequestSummary>();
+        public DbSet<OutboxMessage> OutboxMessages    => Set<OutboxMessage>();
     }
 }

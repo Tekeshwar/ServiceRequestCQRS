@@ -23,7 +23,7 @@ namespace ServiceRequestCQRS.Controllers
         }
 
         [HttpPut("{id}/assign")]
-        public async Task<IActionResult> AssignTechnician(int id, AssignTechnicianCommand command)
+        public async Task<IActionResult> AssignTechnician(Guid id, AssignTechnicianCommand command)
         {
             command.ServiceRequestId = id;
             var result = await _mediator.Send(command);
@@ -34,7 +34,7 @@ namespace ServiceRequestCQRS.Controllers
         }
 
         [HttpPut("{id}/close")]
-        public async Task<IActionResult> Close(int id)
+        public async Task<IActionResult> Close(Guid id)
         {
             var result = await _mediator.Send(new CloseServiceRequestCommand
             {
@@ -48,7 +48,7 @@ namespace ServiceRequestCQRS.Controllers
         }
 
         [HttpPut("{id}/cancel")]
-        public async Task<IActionResult> Cancel(int id, CancelServiceRequestCommand command)
+        public async Task<IActionResult> Cancel(Guid id, CancelServiceRequestCommand command)
         {
             command.ServiceRequestId = id;
             var result = await _mediator.Send(command);

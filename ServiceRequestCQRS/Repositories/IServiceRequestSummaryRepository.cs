@@ -8,7 +8,7 @@ namespace ServiceRequestCQRS.Repositories
 
         Task UpdateAsync(ServiceRequestSummary summary);
 
-        Task<ServiceRequestSummary?> GetByServiceRequestIdAsync(int serviceRequestId);
+        Task<ServiceRequestSummary?> GetByServiceRequestIdAsync(Guid serviceRequestId);
 
         Task<List<ServiceRequestSummary>> GetAllAsync();
     }
